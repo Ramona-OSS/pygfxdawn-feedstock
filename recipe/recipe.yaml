@@ -1,0 +1,58 @@
+schema_version: 1
+
+context:
+  version: "0.18.0.1"
+
+package:
+  name: pygfxdawn
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/p/pygfxdawn/pygfxdawn-${{ version }}.tar.gz
+  sha256: 027f85337e3f3aa7d9efdaae2a354fd5deef74bc5f01702bc1ae34c8662bf52e
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - flit-core >=3.2,<5
+  run:
+    - python >=${{ python_min }}
+    - rendercanvasdawn >=3.1.2.1
+    - wgpudawn >=0.33.0.1
+    - pylinalg >=0.6.8,<0.7.0
+    - numpy >=2.1
+    - freetype-py
+    - uharfbuzz
+    - jinja2
+    - hsluv >=5
+
+tests:
+  - python:
+      imports:
+        - pygfxdawn
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "3.15.*"
+  - script:
+      - python -c "import pygfxdawn; assert pygfxdawn.__version__ == '${{ version }}'"
+
+about:
+  homepage: https://github.com/ramonaoptics/pygfxdawn
+  repository: https://github.com/ramonaoptics/pygfxdawn
+  summary: Powerful and versatile visualization for Python. A fork of pygfx on Dawn.
+  description: |
+    A render engine for Python. This fork of pygfx uses wgpudawn instead of
+    wgpu-py. Its import name is pygfxdawn, so it can be installed next to pygfx.
+  license: BSD-2-Clause
+  license_file: LICENSE
+
+extra:
+  recipe-maintainers:
+    - hmaarrfk

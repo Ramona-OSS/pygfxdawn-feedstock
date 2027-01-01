@@ -1,0 +1,6 @@
+channel_targets:
+  - ramonaoptics main
+channel_sources:
+  - ramonaoptics,conda-forge
+python_min:
+  - "3.14"
