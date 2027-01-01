@@ -37,10 +37,17 @@ tests:
       imports:
         - pygfxdawn
       pip_check: true
-      python_version:
-        - ${{ python_min }}.*
-        - "3.15.*"
-  - script:
+      python_version: ${{ python_min }}.*
+  - requirements:
+      run:
+        - python 3.15.*
+        # wgpudawn needs these two. Name their versions here, or the packages for
+        # other Python versions in the first channel hide the ones for 3.15.
+        - cpython 3.15.*
+        - python-gil 3.15.*
+        - pip
+    script:
+      - pip check
       - python -c "import pygfxdawn; assert pygfxdawn.__version__ == '${{ version }}'"
 
 about:
